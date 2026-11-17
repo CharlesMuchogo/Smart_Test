@@ -17,6 +17,10 @@ interface MultiplatformSettingsRepository {
 
     fun saveAccessToken(token: String)
 
+    fun saveRefreshToken(token: String)
+
+    fun saveAuthTokens(accessToken: String, refreshToken: String)
+
     fun saveLoginType(loginType: String)
 
     fun saveUserId(id: Long)
@@ -34,6 +38,8 @@ interface MultiplatformSettingsRepository {
     fun saveUserPhoneNumber(phone: String)
 
     fun getAccessToken(): Flow<String?>
+
+    fun getRefreshToken(): Flow<String?>
 
     fun getSelectedLanguage(): Flow<String?>
     fun getAppVersion(): Flow<String?>

@@ -33,6 +33,15 @@ class MultiplatformSettingsRepositoryImpl(private val preferenceManager: Prefere
         preferenceManager.setString(key = PreferenceManager.AUTHENTICATION_TOKEN, value = token)
     }
 
+    override fun saveRefreshToken(token: String) {
+        preferenceManager.setString(key = PreferenceManager.REFRESH_TOKEN, value = token)
+    }
+
+    override fun saveAuthTokens(accessToken: String, refreshToken: String) {
+        preferenceManager.setString(key = PreferenceManager.AUTHENTICATION_TOKEN, value = accessToken)
+        preferenceManager.setString(key = PreferenceManager.REFRESH_TOKEN, value = refreshToken)
+    }
+
     override fun saveLoginType(loginType: String) {
         preferenceManager.setString(key = PreferenceManager.LOGIN_TYPE, value = loginType)
     }
@@ -67,6 +76,10 @@ class MultiplatformSettingsRepositoryImpl(private val preferenceManager: Prefere
 
     override fun getAccessToken(): Flow<String?> {
         return preferenceManager.getString(PreferenceManager.AUTHENTICATION_TOKEN)
+    }
+
+    override fun getRefreshToken(): Flow<String?> {
+        return preferenceManager.getString(PreferenceManager.REFRESH_TOKEN)
     }
 
     override fun getSelectedLanguage(): Flow<String?> {

@@ -94,6 +94,7 @@ constructor(
                             database.userDao()
                                 .insertUser(user = result.user.copy(token = result.token))
                             settingsRepository.saveAccessToken(result.token)
+                            result.refreshToken?.let { settingsRepository.saveRefreshToken(it) }
                             settingsRepository.saveSubscriptionUpsellShown(false)
                             _state.update { it.copy(isLoggingIn = false, hasLoggedIn = true, loggedInUser = result.user) }
                             navController.popBackStack(LoginPage, inclusive = true)
@@ -123,6 +124,7 @@ constructor(
                         database.userDao()
                             .insertUser(user = result.user.copy(token = result.token))
                         settingsRepository.saveAccessToken(result.token)
+                        result.refreshToken?.let { settingsRepository.saveRefreshToken(it) }
                         settingsRepository.saveSubscriptionUpsellShown(false)
                         _state.update { it.copy(isLoggingIn = false, hasLoggedIn = true, loggedInUser = result.user) }
                         navController.popBackStack(LoginPage, inclusive = true)

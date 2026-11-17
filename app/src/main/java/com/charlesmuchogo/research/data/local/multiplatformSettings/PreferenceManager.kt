@@ -17,6 +17,7 @@ class PreferenceManager(private val settings: Settings) {
 
         const val DATASTORE_FILE_NAME = "smart_test_shared_preferences"
         const val AUTHENTICATION_TOKEN = "auth_token_key"
+        const val REFRESH_TOKEN = "refresh_token_key"
         const val APP_THEME = "app_theme_key"
         const val LOGIN_TYPE = "login_type_key"
         const val FIRST_TIME = "first_time_key"
@@ -87,6 +88,7 @@ class PreferenceManager(private val settings: Settings) {
 
     fun clearPreferences() {
         observableSettings.remove(AUTHENTICATION_TOKEN)
+        observableSettings.remove(REFRESH_TOKEN)
         observableSettings.remove(USER_NAME)
         observableSettings.remove(USER_EMAIL)
         observableSettings.remove(USER_PHONE_NUMBER)

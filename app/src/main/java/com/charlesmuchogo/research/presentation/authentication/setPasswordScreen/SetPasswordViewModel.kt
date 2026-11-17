@@ -81,6 +81,7 @@ class SetPasswordViewModel @Inject constructor(
                     response.data?.let {  data ->
                         database.userDao().insertUser(data.user)
                         settingsRepository.saveAccessToken(data.token)
+                        data.refreshToken?.let { settingsRepository.saveRefreshToken(it) }
                         snackBarViewModel.sendEvent(SnackBarItem(message = data.message))
                         _state.update { it.copy(hasUpdatedPassword = true, isSubmittingPassword = false) }
                     }

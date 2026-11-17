@@ -3,6 +3,7 @@ package com.charlesmuchogo.research.data.remote
 import com.charlesmuchogo.research.data.local.multiplatformSettings.MultiplatformSettingsRepository
 import com.charlesmuchogo.research.data.network.ApiHelper
 import com.charlesmuchogo.research.data.network.Http
+import com.charlesmuchogo.research.data.network.TokenRefresher
 import com.charlesmuchogo.research.domain.dto.ErrorDTO
 import com.charlesmuchogo.research.domain.dto.chat.BlockedUsersResponse
 import com.charlesmuchogo.research.domain.dto.chat.ChatMessageResponse
@@ -33,6 +34,7 @@ import com.charlesmuchogo.research.presentation.utils.decodeExceptionMessage
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.plugins.websocket.DefaultClientWebSocketSession
+import io.ktor.client.plugins.websocket.WebSocketException
 import io.ktor.client.plugins.websocket.wss
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
@@ -103,6 +105,9 @@ class ChatRepositoryImpl(
                     }
                 } catch (e: CancellationException) {
                     throw e
+                } catch (e: WebSocketException) {
+                    e.printStackTrace()
+                    TokenRefresher.refresh(settingsRepository = settingsRepository, failedToken = token)
                 } catch (e: Exception) {
                     e.printStackTrace()
                 } finally {
