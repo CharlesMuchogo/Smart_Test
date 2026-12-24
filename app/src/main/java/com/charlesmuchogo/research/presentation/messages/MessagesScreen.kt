@@ -1,5 +1,6 @@
 package com.charlesmuchogo.research.presentation.messages
 
+import com.charlesmuchogo.research.presentation.common.ConversationListLoading
 import com.charlesmuchogo.research.presentation.common.AppErrorScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -53,7 +54,6 @@ import com.charlesmuchogo.research.navigation.ChatPage
 import com.charlesmuchogo.research.navigation.CommunityPage
 import com.charlesmuchogo.research.navigation.ConversationPage
 import com.charlesmuchogo.research.navigation.DoctorsPage
-import com.charlesmuchogo.research.presentation.common.AppListLoading
 import com.charlesmuchogo.research.presentation.messages.components.Avatar
 import com.charlesmuchogo.research.presentation.messages.components.Pill
 import com.charlesmuchogo.research.presentation.messages.components.SegmentedTabs
@@ -96,10 +96,10 @@ fun MessagesScreen(state: MessagesState, onAction: (MessagesAction) -> Unit) {
                 )
             }
 
-            item { AssistantRow(onClick = { navController.navigate(ChatPage) }) }
+            item { AssistantRow(onClick = { navController.navigate(ChatPage()) }) }
 
             when {
-                state.isLoading -> item { AppListLoading(modifier = Modifier.height(240.dp)) }
+                state.isLoading -> item { ConversationListLoading(rows = 4) }
 
                 state.visibleConversations.isEmpty() -> item { EmptyInbox(error = state.error, onRetry = { onAction(MessagesAction.Refresh) }) }
 

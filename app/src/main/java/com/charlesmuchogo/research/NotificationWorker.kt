@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.charlesmuchogo.research.navigation.DeepLinks
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
@@ -59,6 +60,7 @@ class NotificationWorker(private val context: Context, params: WorkerParameters)
             NotificationCompat.Builder(applicationContext, "test_channel")
                 .setContentTitle(title)
                 .setSmallIcon(R.drawable.notification)
+                .setColor(ContextCompat.getColor(applicationContext, R.color.notification_accent))
                 .setContentText(message)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(message))
                 .setContentIntent(pendingIntent)

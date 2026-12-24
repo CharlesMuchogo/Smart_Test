@@ -14,6 +14,7 @@ sealed interface LoginAction {
     data class OnFirstNameChange(val value: String) : LoginAction
     data class OnLastNameChange(val value: String) : LoginAction
     data class OnPhoneNumberChange(val value: String) : LoginAction
+    data class OnPhoneValidityChange(val fullNumber: String, val isValid: Boolean) : LoginAction
     data class OnAgeChange(val value: String) : LoginAction
     data class OnGenderChange(val value: String) : LoginAction
     data class OnEducationLevelChange(val value: String) : LoginAction

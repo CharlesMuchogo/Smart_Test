@@ -24,6 +24,8 @@ data class LoginState(
     val hasTestedBefore: Boolean = false,
     val maritalStatus: String = "",
     val country: String = "",
+    val fullPhoneNumber: String = "",
+    val isPhoneValid: Boolean = false,
 
     //Errors
     val domainError: String? = null,

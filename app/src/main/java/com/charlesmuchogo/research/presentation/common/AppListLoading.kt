@@ -15,7 +15,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.valentinilk.shimmer.shimmer
 
@@ -50,7 +49,7 @@ fun ShimmeringPlaceholder() {
                 Modifier
                     .size(80.dp, 80.dp)
                     .clip(MaterialTheme.shapes.small)
-                    .background(Color.LightGray),
+                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
         )
 
         Column(
@@ -62,14 +61,14 @@ fun ShimmeringPlaceholder() {
                         .fillMaxWidth()
                         .height(24.dp)
                         .clip(MaterialTheme.shapes.small)
-                        .background(Color.LightGray),
+                        .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
             )
             Box(
                 modifier =
                     Modifier
                         .size(120.dp, 20.dp)
                         .clip(MaterialTheme.shapes.small)
-                        .background(Color.LightGray),
+                        .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
             )
         }
     }

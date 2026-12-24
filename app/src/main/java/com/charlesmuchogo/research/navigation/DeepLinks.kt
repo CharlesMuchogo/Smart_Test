@@ -46,7 +46,9 @@ object DeepLinks {
             "doctors" -> DeepLink.Screen(DoctorsPage, MESSAGES_TAB)
             "community" -> DeepLink.Screen(CommunityPage, MESSAGES_TAB)
             "clinics" -> DeepLink.Screen(ClinicsPage)
-            "assistant" -> DeepLink.Screen(ChatPage)
+            "assistant" -> DeepLink.Screen(ChatPage())
+            "facts" -> DeepLink.Screen(FactOfTheDayPage(id ?: "latest"))
+            "notifications" -> DeepLink.Screen(NotificationsPage)
             "subscribe" -> DeepLink.Screen(SubscribePage)
             "blocked" -> DeepLink.Screen(BlockedUsersPage, PROFILE_TAB)
             else -> DeepLink.Tab(HOME_TAB)
@@ -74,6 +76,10 @@ object PendingNavigation {
         intent?.removeExtra(DeepLinks.LINK_EXTRA)
         intent?.removeExtra(DeepLinks.CONVERSATION_ID_EXTRA)
         intent?.data = null
+        _target.value = link
+    }
+
+    fun open(link: DeepLink) {
         _target.value = link
     }
 

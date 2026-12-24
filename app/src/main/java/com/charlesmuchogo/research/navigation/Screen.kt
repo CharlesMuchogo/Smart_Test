@@ -62,7 +62,10 @@ object PendingTestPage
 object TestInfoPage
 
 @Serializable
-object ChatPage
+data class ChatPage(val prompt: String? = null)
+
+@Serializable
+data class FactOfTheDayPage(val id: String)
 
 @Serializable
 data class PhotoPage(val image: String, val title: String = "Image")
@@ -87,3 +90,6 @@ data object BlockedUsersPage
 
 @Serializable
 data class ConversationPage(val id: Long)
+
+@Serializable
+data object NotificationsPage

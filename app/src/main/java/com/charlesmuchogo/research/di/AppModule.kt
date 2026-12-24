@@ -1,5 +1,7 @@
 package com.charlesmuchogo.research.di
 
+import com.charlesmuchogo.research.data.remote.NotificationsRepositoryImpl
+import com.charlesmuchogo.research.data.remote.NotificationsRepository
 import android.content.Context
 import androidx.paging.ExperimentalPagingApi
 import androidx.paging.Pager
@@ -17,6 +19,8 @@ import com.charlesmuchogo.research.data.remote.AccountRepository
 import com.charlesmuchogo.research.data.remote.AccountRepositoryImpl
 import com.charlesmuchogo.research.data.remote.ChatRepository
 import com.charlesmuchogo.research.data.remote.ChatRepositoryImpl
+import com.charlesmuchogo.research.data.remote.FactsRepository
+import com.charlesmuchogo.research.data.remote.FactsRepositoryImpl
 import com.charlesmuchogo.research.data.remote.RemoteRepository
 import com.charlesmuchogo.research.data.remote.RemoteRepositoryImpl
 import com.charlesmuchogo.research.data.remote.WebsocketRepository
@@ -133,6 +137,26 @@ object AppModule {
         http = http,
         apiHelper = apiHelper,
         settingsRepository = settingsRepository,
+    )
+
+    @Provides
+    @Singleton
+    fun provideFactsRepository(
+        http: Http,
+        apiHelper: ApiHelper,
+    ): FactsRepository = FactsRepositoryImpl(
+        http = http,
+        apiHelper = apiHelper,
+    )
+
+    @Provides
+    @Singleton
+    fun provideNotificationsRepository(
+        http: Http,
+        apiHelper: ApiHelper,
+    ): NotificationsRepository = NotificationsRepositoryImpl(
+        http = http,
+        apiHelper = apiHelper,
     )
 
     @Provides

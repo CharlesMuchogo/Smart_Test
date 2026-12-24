@@ -1,5 +1,6 @@
 package com.charlesmuchogo.research.presentation.messages
 
+import com.charlesmuchogo.research.presentation.common.ConversationListLoading
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -42,7 +43,6 @@ import com.charlesmuchogo.research.domain.models.chat.ConversationType
 import com.charlesmuchogo.research.navController
 import com.charlesmuchogo.research.presentation.authentication.AuthControllerScreen
 import com.charlesmuchogo.research.presentation.common.AppErrorScreen
-import com.charlesmuchogo.research.presentation.common.AppListLoading
 import com.charlesmuchogo.research.presentation.messages.components.Avatar
 import com.charlesmuchogo.research.presentation.messages.components.SurfaceCard
 import com.charlesmuchogo.research.presentation.messages.components.conversationColors
@@ -100,7 +100,7 @@ fun BlockedUsersScreen(state: BlockedUsersState, onAction: (BlockedUsersAction) 
         },
     ) { padding ->
         when {
-            state.isLoading && state.users.isEmpty() -> AppListLoading(modifier = Modifier.padding(padding))
+            state.isLoading && state.users.isEmpty() -> ConversationListLoading(modifier = Modifier.padding(padding).padding(16.dp), rows = 5)
 
             state.error != null && state.users.isEmpty() -> AppErrorScreen(
                 modifier = Modifier.padding(padding),

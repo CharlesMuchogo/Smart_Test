@@ -9,7 +9,6 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlinX.serialization.plugin)
-    alias(libs.plugins.jetbrains.kotlin.android)
     // alias(libs.plugins.hotswan.compiler)
     alias(libs.plugins.android.ksp)
     alias(libs.plugins.hilt.android)
@@ -31,8 +30,8 @@ android {
         applicationId = "com.charlesmuchogo.research"
         minSdk = 24
         targetSdk = 37
-        versionCode = 44
-        versionName = "2.0.2"
+        versionCode = 45
+        versionName = "2.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -43,9 +42,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = "17"
     }
 
     buildFeatures {
@@ -170,6 +166,9 @@ dependencies {
     // shimmer
     implementation(libs.shimmer.compose)
 
+    // phone number input
+    implementation(libs.komposecountrycodepicker)
+
     implementation(libs.play.services.ads)
     implementation(libs.user.messaging.platform)
 
@@ -185,4 +184,10 @@ dependencies {
     // Testing
     testImplementation(libs.mockito.kotlin)
     testImplementation(libs.kotlinx.coroutines.test)
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }

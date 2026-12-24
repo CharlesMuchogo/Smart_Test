@@ -1,5 +1,6 @@
 package com.charlesmuchogo.research.presentation.messages
 
+import com.charlesmuchogo.research.presentation.common.ConversationListLoading
 import com.charlesmuchogo.research.presentation.common.AppErrorScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -49,7 +50,6 @@ import com.charlesmuchogo.research.domain.models.chat.Doctor
 import com.charlesmuchogo.research.navController
 import com.charlesmuchogo.research.navigation.ConversationPage
 import com.charlesmuchogo.research.presentation.authentication.AuthControllerScreen
-import com.charlesmuchogo.research.presentation.common.AppListLoading
 import com.charlesmuchogo.research.presentation.messages.components.Avatar
 import com.charlesmuchogo.research.presentation.messages.components.FilterChipRow
 import com.charlesmuchogo.research.presentation.messages.components.Pill
@@ -120,7 +120,7 @@ fun DoctorsScreen(state: DoctorsState, onAction: (DoctorsAction) -> Unit) {
             }
 
             when {
-                state.isLoading -> item { AppListLoading(modifier = Modifier.height(240.dp)) }
+                state.isLoading -> item { ConversationListLoading(rows = 4) }
 
                 state.error != null -> item {
                     AppErrorScreen(errorDescription = state.error, onRetry = { onAction(DoctorsAction.Load) })

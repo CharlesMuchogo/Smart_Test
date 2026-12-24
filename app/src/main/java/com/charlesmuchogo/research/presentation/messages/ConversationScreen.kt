@@ -1,5 +1,6 @@
 package com.charlesmuchogo.research.presentation.messages
 
+import com.charlesmuchogo.research.presentation.common.ChatMessagesLoading
 import com.charlesmuchogo.research.presentation.common.AppErrorScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -90,7 +91,6 @@ import com.charlesmuchogo.research.domain.models.chat.SharedResult
 import com.charlesmuchogo.research.navController
 import com.charlesmuchogo.research.navigation.ConversationPage
 import com.charlesmuchogo.research.presentation.authentication.AuthControllerScreen
-import com.charlesmuchogo.research.presentation.common.AppListLoading
 import com.charlesmuchogo.research.presentation.messages.components.Avatar
 import com.charlesmuchogo.research.presentation.messages.components.InfoBanner
 import com.charlesmuchogo.research.presentation.messages.components.VerifiedBadge
@@ -180,7 +180,7 @@ fun ConversationScreen(state: ConversationState, onAction: (ConversationAction) 
 
             Box(modifier = Modifier.weight(1f)) {
                 when {
-                    state.isLoading && state.messages.isEmpty() -> AppListLoading(modifier = Modifier.fillMaxSize())
+                    state.isLoading && state.messages.isEmpty() -> ChatMessagesLoading(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp), showAvatars = true)
 
                     state.error != null && state.conversation == null -> AppErrorScreen(
                         errorDescription = state.error,

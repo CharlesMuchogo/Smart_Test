@@ -1,5 +1,13 @@
 package com.charlesmuchogo.research.presentation.homepage
 
+import com.charlesmuchogo.research.navigation.NotificationsPage
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.Badge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -69,6 +77,10 @@ fun HomeScreen() {
     RequestPermissions()
     val viewModel = hiltViewModel<HomeViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(state.isSignedIn) {
+        viewModel.refreshNotifications()
+        onPauseOrDispose { }
+    }
     HomeDashboard(state = state)
 }
 
@@ -85,7 +97,13 @@ fun HomeDashboard(state: HomeState) {
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        Greeting(firstName = state.firstName)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Greeting(firstName = state.firstName, modifier = Modifier.weight(1f))
+            NotificationsButton(
+                unread = state.unreadNotifications,
+                onClick = { navController.navigate(NotificationsPage) },
+            )
+        }
 
         NextTestCard(onStart = { startTest(state.hasPendingResults) })
 
@@ -135,7 +153,7 @@ fun HomeDashboard(state: HomeState) {
                     icon = Icons.Outlined.AutoAwesome,
                     container = MaterialTheme.extendedColors.amberContainer,
                     content = MaterialTheme.extendedColors.onAmberContainer,
-                    onClick = { navController.navigate(ChatPage) },
+                    onClick = { navController.navigate(ChatPage()) },
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -148,14 +166,14 @@ fun HomeDashboard(state: HomeState) {
 }
 
 @Composable
-private fun Greeting(firstName: String?) {
+private fun Greeting(firstName: String?, modifier: Modifier = Modifier) {
     val hour = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour
     val salutation = when {
         hour < 12 -> stringResource(R.string.good_morning)
         hour < 17 -> stringResource(R.string.good_afternoon)
         else -> stringResource(R.string.good_evening)
     }
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = salutation,
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
@@ -165,6 +183,39 @@ private fun Greeting(firstName: String?) {
             text = firstName?.let { stringResource(R.string.greeting_name, it) } ?: stringResource(R.string.greeting_guest),
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
         )
+    }
+}
+
+@Composable
+private fun NotificationsButton(unread: Int, onClick: () -> Unit) {
+    val description = if (unread > 0) {
+        pluralStringResource(R.plurals.unread_notifications, unread, unread)
+    } else {
+        stringResource(R.string.notifications)
+    }
+    BadgedBox(
+        badge = {
+            if (unread > 0) {
+                Badge(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                    modifier = Modifier.offset(x = (-6).dp, y = 6.dp),
+                ) {
+                    Text(if (unread > 99) "99+" else unread.toString())
+                }
+            }
+        },
+    ) {
+        IconButton(
+            onClick = onClick,
+            modifier = Modifier.size(48.dp),
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            ),
+        ) {
+            Icon(Icons.Outlined.Notifications, contentDescription = description)
+        }
     }
 }
 

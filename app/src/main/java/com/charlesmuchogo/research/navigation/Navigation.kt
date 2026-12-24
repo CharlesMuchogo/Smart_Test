@@ -1,5 +1,6 @@
 package com.charlesmuchogo.research.navigation
 
+import com.charlesmuchogo.research.presentation.notifications.NotificationsRoot
 import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -31,6 +32,7 @@ import com.charlesmuchogo.research.presentation.authentication.login.LoginRoot
 import com.charlesmuchogo.research.presentation.authentication.setPasswordScreen.SetPasswordRoot
 import com.charlesmuchogo.research.presentation.bottomBar.BottomBarRoot
 import com.charlesmuchogo.research.presentation.chat.ChatRoot
+import com.charlesmuchogo.research.presentation.facts.FactOfTheDayScreen
 import com.charlesmuchogo.research.presentation.clinics.ClinicsRoot
 import com.charlesmuchogo.research.presentation.clinics.SearchClinicsScreen
 import com.charlesmuchogo.research.presentation.common.SnackBarContent
@@ -101,8 +103,16 @@ fun Navigation(navController: NavHostController) {
                     LoginRoot()
                 }
 
-                composable<ChatPage> {
-                    ChatRoot()
+                composable<ChatPage> { backStackEntry ->
+                    ChatRoot(prompt = backStackEntry.toRoute<ChatPage>().prompt)
+                }
+
+                composable<NotificationsPage> {
+                    NotificationsRoot()
+                }
+
+                composable<FactOfTheDayPage> { backStackEntry ->
+                    FactOfTheDayScreen(id = backStackEntry.toRoute<FactOfTheDayPage>().id)
                 }
 
                 composable<DoctorsPage> {

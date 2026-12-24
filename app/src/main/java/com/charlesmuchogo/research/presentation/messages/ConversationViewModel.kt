@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
 import javax.inject.Inject
@@ -143,8 +144,10 @@ class ConversationViewModel @Inject constructor(
     private fun load() {
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
-            val conversationResult = chatRepository.getConversation(conversationId)
-            val messagesResult = chatRepository.getMessages(conversationId)
+            val conversationRequest = async { chatRepository.getConversation(conversationId) }
+            val messagesRequest = async { chatRepository.getMessages(conversationId) }
+            val conversationResult = conversationRequest.await()
+            val messagesResult = messagesRequest.await()
             if (conversationResult.status != ResultStatus.SUCCESS || messagesResult.status != ResultStatus.SUCCESS) {
                 _state.update {
                     it.copy(isLoading = false, error = conversationResult.message ?: messagesResult.message)

@@ -1,5 +1,6 @@
 package com.charlesmuchogo.research.presentation.messages
 
+import com.charlesmuchogo.research.presentation.common.ConversationListLoading
 import com.charlesmuchogo.research.presentation.common.AppErrorScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -58,7 +59,6 @@ import com.charlesmuchogo.research.domain.models.chat.MessagePrivacy
 import com.charlesmuchogo.research.navController
 import com.charlesmuchogo.research.navigation.ConversationPage
 import com.charlesmuchogo.research.presentation.authentication.AuthControllerScreen
-import com.charlesmuchogo.research.presentation.common.AppListLoading
 import com.charlesmuchogo.research.presentation.messages.components.Avatar
 import com.charlesmuchogo.research.presentation.messages.components.AvatarColors
 import com.charlesmuchogo.research.presentation.messages.components.SegmentedTabs
@@ -146,7 +146,7 @@ fun CommunityScreen(state: CommunityState, onAction: (CommunityAction) -> Unit) 
             }
 
             when {
-                state.isLoading && state.circles.isEmpty() -> item { AppListLoading(modifier = Modifier.height(200.dp)) }
+                state.isLoading && state.circles.isEmpty() -> item { ConversationListLoading(rows = 4) }
 
                 state.error != null && state.circles.isEmpty() -> item {
                     AppErrorScreen(errorDescription = state.error, onRetry = { onAction(CommunityAction.Load) })

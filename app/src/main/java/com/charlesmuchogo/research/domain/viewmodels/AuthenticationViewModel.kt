@@ -136,7 +136,11 @@ constructor(
             }
 
             is LoginAction.OnPhoneNumberChange -> {
-                loginPageState = loginPageState.copy(phoneNumber = action.value)
+                loginPageState = loginPageState.copy(phoneNumber = action.value, phoneNumberError = null)
+            }
+
+            is LoginAction.OnPhoneValidityChange -> {
+                loginPageState = loginPageState.copy(fullPhoneNumber = action.fullNumber, isPhoneValid = action.isValid)
             }
 
             LoginAction.OnUpdateDetails -> {
@@ -175,8 +179,11 @@ constructor(
                     if (loginPageState.firstName.isBlank()) "Name is required" else null
                 val lastNameError =
                     if (loginPageState.lastname.isBlank()) "Name is required" else null
-                val phoneNumberError =
-                    if (loginPageState.phoneNumber.isBlank()) "Phone number is required" else null
+                val phoneNumberError = when {
+                    loginPageState.phoneNumber.isBlank() -> "Phone number is required"
+                    !loginPageState.isPhoneValid -> "Enter a valid phone number for the selected country"
+                    else -> null
+                }
                 var emailError = if (loginPageState.email.isBlank()) "Email is required" else null
 
                 if (loginPageState.email.isNotBlank() && !isValidEmail(loginPageState.email)) emailError =
@@ -185,11 +192,9 @@ constructor(
                 var passwordError =
                     if (loginPageState.password.isBlank()) "Password is required" else null
                 var confirmPasswordError =
-                    if (loginPageState.password.isBlank()) "Password is required" else null
+                    if (loginPageState.confirmPassword.isBlank()) "Confirm your password" else null
 
-
-                if (loginPageState.password != loginPageState.confirmPassword) {
-                    passwordError = "Passwords do not match"
+                if (passwordError == null && confirmPasswordError == null && loginPageState.password != loginPageState.confirmPassword) {
                     confirmPasswordError = "Passwords do not match"
                 }
 
@@ -208,7 +213,7 @@ constructor(
                         registrationRequestDTO = RegistrationRequestDTO(
                             firstName = loginPageState.firstName,
                             lastName = loginPageState.lastname,
-                            phone = loginPageState.phoneNumber,
+                            phone = loginPageState.fullPhoneNumber,
                             email = loginPageState.email,
                             password = loginPageState.password,
                             country = loginPageState.country

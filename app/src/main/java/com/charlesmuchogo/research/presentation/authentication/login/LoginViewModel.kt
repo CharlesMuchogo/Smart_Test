@@ -43,11 +43,11 @@ constructor(
         viewModelScope.launch {
             when (action) {
                 is LoginAction.OnEmailChange -> {
-                    _state.update { it.copy(email = action.email) }
+                    _state.update { it.copy(email = action.email, emailError = null, message = null) }
                 }
 
                 is LoginAction.OnPasswordChange -> {
-                    _state.update { it.copy(password = action.password) }
+                    _state.update { it.copy(password = action.password, passwordError = null, message = null) }
                 }
 
                 is LoginAction.OnRememberMeChange -> {
@@ -76,7 +76,8 @@ constructor(
                     _state.update {
                         it.copy(
                             emailError = emailError,
-                            passwordError = passwordError
+                            passwordError = passwordError,
+                            message = null,
                         )
                     }
 
@@ -97,13 +98,12 @@ constructor(
                             result.refreshToken?.let { settingsRepository.saveRefreshToken(it) }
                             settingsRepository.saveSubscriptionUpsellShown(false)
                             _state.update { it.copy(isLoggingIn = false, hasLoggedIn = true, loggedInUser = result.user) }
-                            navController.popBackStack(LoginPage, inclusive = true)
+                            leaveAuthScreens()
                         }
 
 
-                        response.message?.let {
-                            snackBarViewModel.sendEvent(SnackBarItem(message = it, isError = true))
-                            _state.update { it.copy(isLoggingIn = false, hasLoggedIn = false) }
+                        response.message?.let { msg ->
+                            _state.update { it.copy(isLoggingIn = false, hasLoggedIn = false, message = msg) }
                         }
 
                     }
@@ -127,7 +127,7 @@ constructor(
                         result.refreshToken?.let { settingsRepository.saveRefreshToken(it) }
                         settingsRepository.saveSubscriptionUpsellShown(false)
                         _state.update { it.copy(isLoggingIn = false, hasLoggedIn = true, loggedInUser = result.user) }
-                        navController.popBackStack(LoginPage, inclusive = true)
+                        leaveAuthScreens()
                     }
                     
                     response.message?.let { msg ->
@@ -140,6 +140,12 @@ constructor(
                     _state.update { it.copy(country = action.country) }
                 }
             }
+        }
+    }
+
+    private fun leaveAuthScreens() {
+        if (!navController.popBackStack(LoginPage, inclusive = true)) {
+            navController.popBackStack()
         }
     }
 }

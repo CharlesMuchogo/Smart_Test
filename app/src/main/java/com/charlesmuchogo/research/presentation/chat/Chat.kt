@@ -1,5 +1,6 @@
 package com.charlesmuchogo.research.presentation.chat
 
+import com.charlesmuchogo.research.presentation.common.ChatMessagesLoading
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -51,16 +52,21 @@ import com.charlesmuchogo.research.presentation.authentication.AuthControllerScr
 import com.charlesmuchogo.research.presentation.chat.components.ChatBox
 import com.charlesmuchogo.research.presentation.chat.components.ChatItem
 import com.charlesmuchogo.research.presentation.chat.components.TypingBubble
-import com.charlesmuchogo.research.presentation.common.AppListLoading
 import com.charlesmuchogo.research.presentation.common.CenteredColumn
 
 private const val MESSAGES_BEFORE_EXIT_AD = 1
 
 @Composable
-fun ChatRoot() {
+fun ChatRoot(prompt: String? = null) {
 
     val viewModel = hiltViewModel<ChatViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(prompt) {
+        if (!prompt.isNullOrBlank()) {
+            viewModel.onAction(ChatAction.OnMessageChange(prompt))
+        }
+    }
 
     AuthControllerScreen(
         modifier = Modifier.statusBarsPadding().navigationBarsPadding(),
@@ -132,7 +138,7 @@ fun ChatScreen(
 
             when (state.isLoading) {
                 true -> {
-                    AppListLoading(modifier = Modifier.weight(1f))
+                    ChatMessagesLoading(modifier = Modifier.weight(1f))
                 }
 
                 false -> {
