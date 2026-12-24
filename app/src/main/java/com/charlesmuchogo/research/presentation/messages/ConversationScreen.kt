@@ -78,6 +78,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.charlesmuchogo.research.R
+import com.charlesmuchogo.research.ads.InterstitialPlacement
+import com.charlesmuchogo.research.ads.rememberExitWithInterstitial
 import com.charlesmuchogo.research.domain.models.TestResult
 import com.charlesmuchogo.research.domain.models.chat.ChatMessage
 import com.charlesmuchogo.research.domain.models.chat.ChatParticipant
@@ -272,17 +274,23 @@ fun ConversationScreen(state: ConversationState, onAction: (ConversationAction) 
     }
 }
 
+private const val CONVERSATION_MIN_VISIBLE_MS = 15_000L
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ConversationTopBar(state: ConversationState, onAction: (ConversationAction) -> Unit) {
     val conversation = state.conversation
     val isCircle = state.type == ConversationType.CIRCLE
     var menuOpen by remember { mutableStateOf(false) }
+    val exitConversation = rememberExitWithInterstitial(
+        placement = InterstitialPlacement.CONVERSATION_EXIT,
+        minimumVisibleMs = CONVERSATION_MIN_VISIBLE_MS,
+    )
 
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
         navigationIcon = {
-            IconButton(onClick = { navController.popBackStack() }) {
+            IconButton(onClick = exitConversation) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
             }
         },

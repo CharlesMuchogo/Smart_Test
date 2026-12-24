@@ -20,7 +20,9 @@ import com.google.android.ump.UserMessagingPlatform
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -51,6 +53,10 @@ class AdsManager @Inject constructor(
 
     private val interstitials = mutableMapOf<String, CachedAd<InterstitialAd>>()
     private val loadingInterstitials = mutableSetOf<String>()
+    private val interstitialRetries = mutableMapOf<String, Int>()
+    private val interstitialRetryJobs = mutableMapOf<String, Job>()
+    private var rewardedRetries = 0
+    private var rewardedRetryJob: Job? = null
     private var rewarded: CachedAd<RewardedAd>? = null
     private var loadingRewarded = false
 
@@ -81,6 +87,9 @@ class AdsManager @Inject constructor(
                     preload()
                 } else {
                     interstitials.clear()
+                    interstitialRetryJobs.values.forEach { it.cancel() }
+                    interstitialRetryJobs.clear()
+                    rewardedRetryJob?.cancel()
                     rewarded = null
                     _rewardedReady.value = false
                 }
@@ -147,6 +156,7 @@ class AdsManager @Inject constructor(
         InterstitialAd.load(context, unitId, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
             override fun onAdLoaded(ad: InterstitialAd) {
                 loadingInterstitials -= unitId
+                interstitialRetries.remove(unitId)
                 interstitials[unitId] = CachedAd(ad)
             }
 
@@ -154,6 +164,13 @@ class AdsManager @Inject constructor(
                 loadingInterstitials -= unitId
                 interstitials.remove(unitId)
                 Log.d(TAG, "Interstitial failed to load: ${error.message}")
+                val attempt = (interstitialRetries[unitId] ?: 0) + 1
+                interstitialRetries[unitId] = attempt
+                interstitialRetryJobs[unitId]?.cancel()
+                interstitialRetryJobs[unitId] = scope.launch {
+                    delay(retryDelayMs(attempt))
+                    if (adsEnabled.value) loadInterstitial(unitId)
+                }
             }
         })
     }
@@ -165,6 +182,7 @@ class AdsManager @Inject constructor(
         RewardedAd.load(context, unitId, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
             override fun onAdLoaded(ad: RewardedAd) {
                 loadingRewarded = false
+                rewardedRetries = 0
                 rewarded = CachedAd(ad)
                 _rewardedReady.value = true
             }
@@ -174,6 +192,12 @@ class AdsManager @Inject constructor(
                 rewarded = null
                 _rewardedReady.value = false
                 Log.d(TAG, "Rewarded failed to load: ${error.message}")
+                rewardedRetries++
+                rewardedRetryJob?.cancel()
+                rewardedRetryJob = scope.launch {
+                    delay(retryDelayMs(rewardedRetries))
+                    if (adsEnabled.value) loadRewarded()
+                }
             }
         })
     }
@@ -182,6 +206,10 @@ class AdsManager @Inject constructor(
         val installedAt = context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime
         System.currentTimeMillis() - installedAt < NEW_USER_GRACE_MS
     }.getOrDefault(false)
+
+    /** Exponential backoff for failed loads (no-fill / network): 10s, 20s, 40s ... capped at 5 min. */
+    private fun retryDelayMs(attempt: Int): Long =
+        (RETRY_BASE_MS shl (attempt - 1).coerceIn(0, 5)).coerceAtMost(RETRY_MAX_MS)
 
     private fun interstitialAllowed(): Boolean {
         if (!adsEnabled.value) return false
@@ -256,9 +284,11 @@ class AdsManager @Inject constructor(
     private companion object {
         const val TAG = "Ads"
         const val AD_EXPIRY_MS = 55 * 60 * 1000L
-        const val INTERSTITIAL_COOLDOWN_MS = 4 * 60 * 1000L
-        const val SESSION_WARM_UP_MS = 90 * 1000L
-        const val NEW_USER_GRACE_MS = 24 * 60 * 60 * 1000L
-        const val MAX_INTERSTITIALS_PER_SESSION = 3
+        const val INTERSTITIAL_COOLDOWN_MS = 90 * 1000L
+        const val SESSION_WARM_UP_MS = 30 * 1000L
+        const val NEW_USER_GRACE_MS = 10 * 60 * 1000L
+        const val MAX_INTERSTITIALS_PER_SESSION = 10
+        const val RETRY_BASE_MS = 10 * 1000L
+        const val RETRY_MAX_MS = 5 * 60 * 1000L
     }
 }

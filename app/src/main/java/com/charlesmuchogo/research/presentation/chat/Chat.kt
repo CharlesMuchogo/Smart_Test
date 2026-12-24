@@ -54,7 +54,7 @@ import com.charlesmuchogo.research.presentation.chat.components.TypingBubble
 import com.charlesmuchogo.research.presentation.common.AppListLoading
 import com.charlesmuchogo.research.presentation.common.CenteredColumn
 
-private const val MESSAGES_BEFORE_EXIT_AD = 2
+private const val MESSAGES_BEFORE_EXIT_AD = 1
 
 @Composable
 fun ChatRoot() {

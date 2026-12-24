@@ -19,11 +19,13 @@ object AdUnits {
 
 enum class InterstitialPlacement {
     ARTICLE_EXIT,
-    ASSISTANT_EXIT;
+    ASSISTANT_EXIT,
+    CLINICS_EXIT,
+    CONVERSATION_EXIT;
 
     val unitId: String
         get() = when (this) {
-            ARTICLE_EXIT -> AdUnits.articlesInterstitial
-            ASSISTANT_EXIT -> AdUnits.chatInterstitial
+            ARTICLE_EXIT, CLINICS_EXIT -> AdUnits.articlesInterstitial
+            ASSISTANT_EXIT, CONVERSATION_EXIT -> AdUnits.chatInterstitial
         }
 }

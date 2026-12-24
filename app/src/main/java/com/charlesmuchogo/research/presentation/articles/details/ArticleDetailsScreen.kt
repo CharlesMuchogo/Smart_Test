@@ -55,7 +55,7 @@ import com.charlesmuchogo.research.presentation.common.CenteredColumn
 import com.charlesmuchogo.research.presentation.common.HtmlText
 import com.charlesmuchogo.research.presentation.utils.ResultStatus
 
-private const val ARTICLE_MIN_READ_MS = 20_000L
+private const val ARTICLE_MIN_READ_MS = 10_000L
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
