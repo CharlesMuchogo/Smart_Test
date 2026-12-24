@@ -133,23 +133,27 @@ fun LoginScreen(modifier: Modifier = Modifier, state: LoginState, onAction: (Log
                     isPassword = true,
                     showPassword = state.showPassword,
                     onTogglePassword = { onAction(LoginAction.OnShowPasswordChange(!state.showPassword)) },
-                    labelAction = {
-                        TextButton(onClick = { navController.navigate(ForgotPasswordPage) }) {
-                            Text(stringResource(R.string.forgot_password), fontWeight = FontWeight.SemiBold)
-                        }
-                    },
                 )
                 state.message?.takeIf { it.isNotBlank() }?.let { FieldError(it) }
             }
 
-            AuthPrimaryButton(
-                text = stringResource(R.string.log_in),
-                loading = state.isLoggingIn && !state.isLoadingGoogleUsers,
-                onClick = {
-                    focusManager.clearFocus()
-                    onAction(LoginAction.OnLogin)
-                },
-            )
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                AuthPrimaryButton(
+                    text = stringResource(R.string.log_in),
+                    loading = state.isLoggingIn && !state.isLoadingGoogleUsers,
+                    onClick = {
+                        focusManager.clearFocus()
+                        onAction(LoginAction.OnLogin)
+                    },
+                )
+                TextButton(onClick = { navController.navigate(ForgotPasswordPage) }) {
+                    Text(stringResource(R.string.forgot_password), fontWeight = FontWeight.SemiBold)
+                }
+            }
 
             OrDivider()
 

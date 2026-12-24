@@ -329,4 +329,16 @@
     <string name="placeholder_confirm_password">Vuelve a ingresarla</string>
     <string name="placeholder_first_name">p. ej. Amina</string>
     <string name="placeholder_last_name">p. ej. Otieno</string>
+    <string name="reset_password_title">Restablece tu contraseña</string>
+    <string name="reset_password_subtitle">Introduce el correo con el que te registraste y te enviaremos un enlace para crear una nueva contraseña.</string>
+    <string name="send_reset_link">Enviar enlace</string>
+    <string name="check_your_inbox">Revisa tu bandeja de entrada</string>
+    <string name="reset_link_sent_to">Enviamos un enlace para restablecer la contraseña a %1$s. Síguelo para crear una nueva contraseña.</string>
+    <string name="open_email_app">Abrir app de correo</string>
+    <string name="didnt_get_email">¿No recibiste el correo? Revisa la carpeta de spam o reenvíalo.</string>
+    <string name="resend_link">Reenviar enlace</string>
+    <string name="resend_link_in">Reenviar en %1$d s</string>
+    <string name="use_different_email">Usar otro correo</string>
+    <string name="remember_password">¿Recuerdas tu contraseña?</string>
+    <string name="no_email_app">No se encontró ninguna app de correo</string>
 </resources>

@@ -329,4 +329,16 @@
     <string name="placeholder_confirm_password">Introduza-a novamente</string>
     <string name="placeholder_first_name">ex. Amina</string>
     <string name="placeholder_last_name">ex. Otieno</string>
+    <string name="reset_password_title">Redefina a sua palavra-passe</string>
+    <string name="reset_password_subtitle">Introduza o email com que se registou e enviaremos um link para criar uma nova palavra-passe.</string>
+    <string name="send_reset_link">Enviar link</string>
+    <string name="check_your_inbox">Verifique a sua caixa de entrada</string>
+    <string name="reset_link_sent_to">Enviámos um link de redefinição para %1$s. Siga-o para criar uma nova palavra-passe.</string>
+    <string name="open_email_app">Abrir app de email</string>
+    <string name="didnt_get_email">Não recebeu o email? Verifique a pasta de spam ou reenvie.</string>
+    <string name="resend_link">Reenviar link</string>
+    <string name="resend_link_in">Reenviar em %1$d s</string>
+    <string name="use_different_email">Usar outro email</string>
+    <string name="remember_password">Lembra-se da sua palavra-passe?</string>
+    <string name="no_email_app">Nenhuma app de email encontrada</string>
 </resources>

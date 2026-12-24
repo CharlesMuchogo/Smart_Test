@@ -328,4 +328,16 @@
     <string name="placeholder_confirm_password">Weka nenosiri tena</string>
     <string name="placeholder_first_name">mf. Amina</string>
     <string name="placeholder_last_name">mf. Otieno</string>
+    <string name="reset_password_title">Weka upya nenosiri lako</string>
+    <string name="reset_password_subtitle">Weka barua pepe uliyojisajili nayo na tutakutumia kiungo cha kuunda nenosiri jipya.</string>
+    <string name="send_reset_link">Tuma kiungo</string>
+    <string name="check_your_inbox">Angalia barua pepe yako</string>
+    <string name="reset_link_sent_to">Tumetuma kiungo cha kuweka upya nenosiri kwa %1$s. Kifuate ili kuunda nenosiri jipya.</string>
+    <string name="open_email_app">Fungua programu ya barua pepe</string>
+    <string name="didnt_get_email">Hukupokea barua pepe? Angalia folda ya spam au tuma tena.</string>
+    <string name="resend_link">Tuma tena</string>
+    <string name="resend_link_in">Tuma tena baada ya sekunde %1$d</string>
+    <string name="use_different_email">Tumia barua pepe nyingine</string>
+    <string name="remember_password">Unakumbuka nenosiri lako?</string>
+    <string name="no_email_app">Hakuna programu ya barua pepe</string>
 </resources>

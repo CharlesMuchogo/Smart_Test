@@ -6,4 +6,6 @@ sealed interface ForgotPasswordAction {
 
     data class OnUpdateEmail(val email: String): ForgotPasswordAction
 
+    data object OnChangeEmail: ForgotPasswordAction
+
 }

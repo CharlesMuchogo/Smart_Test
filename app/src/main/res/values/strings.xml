@@ -328,4 +328,16 @@
     <string name="placeholder_confirm_password">Re-enter your password</string>
     <string name="placeholder_first_name">e.g. Amina</string>
     <string name="placeholder_last_name">e.g. Otieno</string>
+    <string name="reset_password_title">Reset your password</string>
+    <string name="reset_password_subtitle">Enter the email you signed up with and we\'ll send you a link to create a new password.</string>
+    <string name="send_reset_link">Send reset link</string>
+    <string name="check_your_inbox">Check your inbox</string>
+    <string name="reset_link_sent_to">We sent a password reset link to %1$s. Follow it to create a new password.</string>
+    <string name="open_email_app">Open email app</string>
+    <string name="didnt_get_email">Didn\'t get the email? Check your spam folder or resend.</string>
+    <string name="resend_link">Resend link</string>
+    <string name="resend_link_in">Resend in %1$ds</string>
+    <string name="use_different_email">Use a different email</string>
+    <string name="remember_password">Remember your password?</string>
+    <string name="no_email_app">No email app found</string>
 </resources>

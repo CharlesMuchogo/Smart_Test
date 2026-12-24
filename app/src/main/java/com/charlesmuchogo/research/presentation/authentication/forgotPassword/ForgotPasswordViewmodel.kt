@@ -29,12 +29,16 @@ class ForgotPasswordViewmodel @Inject constructor(
         viewModelScope.launch {
             when (action) {
                 is ForgotPasswordAction.OnUpdateEmail -> {
-                    _state.update { it.copy(email = action.email) }
+                    _state.update { it.copy(email = action.email, emailError = null) }
+                }
+
+                ForgotPasswordAction.OnChangeEmail -> {
+                    _state.update { it.copy(hasSubmittedEmail = false) }
                 }
 
                 ForgotPasswordAction.OnSubmit -> {
 
-                    val email = state.value.email
+                    val email = state.value.email.trim()
 
                     val emailError = if (isValidEmail(email)) null else "Enter a valid email"
 

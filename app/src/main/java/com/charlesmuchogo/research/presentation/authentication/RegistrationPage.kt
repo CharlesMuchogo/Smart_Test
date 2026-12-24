@@ -47,33 +47,26 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.charlesmuchogo.research.R
 import com.charlesmuchogo.research.domain.actions.LoginAction
 import com.charlesmuchogo.research.domain.viewmodels.AuthenticationViewModel
 import com.charlesmuchogo.research.navigation.LoginPage
 import com.charlesmuchogo.research.navigation.RegistrationPage
-import com.charlesmuchogo.research.presentation.authentication.login.LoginViewModel
 import com.charlesmuchogo.research.presentation.utils.PRIVACY_POLICY_URL
 import com.charlesmuchogo.research.presentation.utils.ResultStatus
 import com.charlesmuchogo.research.presentation.utils.TERMS_AND_CONDITIONS_URL
 import com.charlesmuchogo.research.presentation.utils.getDeviceCountry
 import com.charlesmuchogo.research.presentation.utils.openInAppBrowser
-import com.mmk.kmpauth.google.GoogleButtonUiContainer
-import com.charlesmuchogo.research.presentation.authentication.login.LoginAction as GoogleLoginAction
 
 @Composable
 fun RegistrationScreen(modifier: Modifier = Modifier, navController: NavController) {
     val authenticationViewModel = hiltViewModel<AuthenticationViewModel>()
-    val googleViewModel = hiltViewModel<LoginViewModel>()
     val registrationStatus by authenticationViewModel.registrationStatus.collectAsState()
-    val googleState by googleViewModel.state.collectAsStateWithLifecycle()
     val state = authenticationViewModel.loginPageState
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val (_, onHero) = authHeroColors()
-    val googleError = stringResource(R.string.google_sign_in_failed)
     val onAction = authenticationViewModel::onAction
 
     val deviceCountry = remember { getDeviceCountry(context).takeIf { it.length == 2 } }
@@ -81,10 +74,7 @@ fun RegistrationScreen(modifier: Modifier = Modifier, navController: NavControll
     val selectedCountry = phonePicker.selectedCountry
 
     LaunchedEffect(Unit) {
-        deviceCountry?.let {
-            onAction(LoginAction.OnCountryChange(it))
-            googleViewModel.onAction(GoogleLoginAction.OnCountryChange(it))
-        }
+        deviceCountry?.let { onAction(LoginAction.OnCountryChange(it)) }
     }
 
     LaunchedEffect(state.phoneNumber, selectedCountry) {
@@ -234,29 +224,6 @@ fun RegistrationScreen(modifier: Modifier = Modifier, navController: NavControll
                 enabled = state.termsAndConditions,
                 onClick = submit,
             )
-
-            OrDivider()
-
-            GoogleButtonUiContainer(
-                filterByAuthorizedAccounts = false,
-                onGoogleSignInResult = { googleUser ->
-                    googleViewModel.onAction(GoogleLoginAction.OnGoogleLoadingChange(false))
-                    if (googleUser == null) {
-                        googleViewModel.onAction(GoogleLoginAction.OnGoogleErrorChange(googleError))
-                    } else {
-                        googleViewModel.onAction(GoogleLoginAction.OnGoogleLogin(googleUser.idToken))
-                    }
-                },
-            ) {
-                GoogleAuthButton(
-                    text = stringResource(R.string.sign_up_with_google),
-                    loading = googleState.isLoadingGoogleUsers || googleState.isLoggingIn,
-                    onClick = {
-                        googleViewModel.onAction(GoogleLoginAction.OnGoogleLoadingChange(true))
-                        this.onClick()
-                    },
-                )
-            }
 
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp),

@@ -18,7 +18,11 @@ plugins {
 
 android {
     namespace = "com.charlesmuchogo.research"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     bundle {
         language {
@@ -184,6 +188,14 @@ dependencies {
     // Testing
     testImplementation(libs.mockito.kotlin)
     testImplementation(libs.kotlinx.coroutines.test)
+}
+
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
+            useVersion(libs.versions.kotlin.get())
+        }
+    }
 }
 
 kotlin {
